@@ -6,7 +6,7 @@ export function FloatingContact() {
       <a
         href="tel:+910000000000"
         aria-label="Call World of Holidays"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-blue text-white shadow-lg transition hover:scale-110 hover:bg-brand-orange"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-blue text-white shadow-lg transition hover:scale-110 hover:bg-brand-deep"
       >
         <Phone size={20} />
       </a>

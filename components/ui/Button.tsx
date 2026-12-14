@@ -32,7 +32,7 @@ const surfaceVariantClasses: Record<
     primary:
       "bg-gradient-to-r from-brand-deep to-brand-blue text-white border-2 border-brand-deep hover:from-brand-blue hover:to-brand-deep",
     secondary:
-      "bg-brand-paper text-brand-deep border-2 border-brand-blue/50 hover:bg-brand-blue hover:text-white hover:border-brand-blue",
+      "bg-brand-paper text-brand-deep border border-brand-deep hover:bg-brand-blue hover:text-white hover:border-brand-blue",
     tertiary:
       "bg-transparent text-brand-deep border border-brand-blue/25 hover:bg-brand-blue/10",
   },
@@ -40,7 +40,7 @@ const surfaceVariantClasses: Record<
     primary:
       "bg-gradient-to-r from-white to-brand-cream text-brand-deep border-2 border-white hover:from-brand-cream hover:to-white",
     secondary:
-      "bg-white/10 text-white border-2 border-white/60 hover:bg-white hover:text-brand-deep hover:border-white",
+      "bg-white/10 text-white border border-white/50 hover:bg-white hover:text-brand-deep hover:border-white",
     tertiary:
       "bg-transparent text-white border border-white/30 hover:bg-white/10",
   },
@@ -68,7 +68,7 @@ export function Button({
   const resolvedVariant: "primary" | "secondary" | "tertiary" =
     variant === "tertiary-light" ? "tertiary" : variant;
 
-  const classes = `inline-flex items-center justify-center gap-2.5 rounded-xl font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange disabled:pointer-events-none disabled:opacity-50 ${surfaceVariantClasses[resolvedSurface][resolvedVariant]} ${sizeClasses[size]} ${className}`;
+  const classes = `inline-flex items-center justify-center gap-2.5 rounded-xl font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue disabled:pointer-events-none disabled:opacity-50 ${surfaceVariantClasses[resolvedSurface][resolvedVariant]} ${sizeClasses[size]} ${className}`;
 
   if ("href" in props && props.href !== undefined) {
     const { href, ...rest } = props;

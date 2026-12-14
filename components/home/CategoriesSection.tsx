@@ -24,12 +24,12 @@ export function CategoriesSection() {
           <a
             href="#packages"
             key={category.title}
-            className="group relative min-h-[280px] overflow-hidden rounded-2xl"
+            className="group relative min-h-[210px] overflow-hidden rounded-2xl transition duration-200 hover:-translate-y-1"
           >
             <ImageCard src={category.image} alt={category.title} />
             <div className="destination-overlay absolute inset-0" />
 
-            <div className="absolute bottom-0 left-0 w-full p-6 text-white">
+            <div className="absolute bottom-0 left-0 w-full p-4 text-white">
               <h3 className="serif text-base font-semibold leading-tight sm:text-lg">
                 {category.title}
               </h3>
@@ -39,7 +39,7 @@ export function CategoriesSection() {
 
         <a
           href="#packages"
-          className="group flex min-h-[280px] flex-col justify-between rounded-2xl bg-white p-6 text-brand-deep transition hover:bg-brand-paper"
+          className="group flex min-h-[210px] flex-col justify-between rounded-2xl bg-white p-4 text-brand-deep transition duration-200 hover:-translate-y-1 hover:bg-brand-paper"
         >
           <div className="relative flex h-28 items-center justify-center pt-2">
             {[
@@ -50,7 +50,7 @@ export function CategoriesSection() {
             ].map((card, index) => (
               <div
                 key={index}
-                className={`absolute h-28 w-20 overflow-hidden rounded-xl border-2 border-white shadow-md transition duration-300 group-hover:scale-105 ${card.style}`}
+                className={`absolute h-20 w-20 overflow-hidden rounded-xl shadow-md transition duration-300 group-hover:scale-105 ${card.style}`}
               >
                 <Image
                   src={card.src}

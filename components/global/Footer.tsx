@@ -7,10 +7,23 @@ import { Button } from "@/components/ui/Button";
 
 export function Footer() {
   return (
-    <footer className="bg-[#061F37] text-white">
-      <div className="mx-auto max-w-screen-2xl px-6 pb-10 pt-16 sm:px-12 lg:px-20">
+    <footer className="relative z-10 bg-[#061F37] text-white">
+      <div className="pointer-events-none absolute bottom-full left-0 w-full overflow-hidden leading-none">
+        <svg
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          className="block h-14 w-full sm:h-20"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,72 C55,22 95,95 160,55 C235,10 290,98 375,48 C450,4 520,88 610,62 C685,40 730,5 815,52 C895,96 965,18 1055,44 C1130,66 1185,105 1265,50 C1330,6 1390,78 1440,38 L1440,120 L0,120 Z"
+            fill="#061F37"
+          />
+        </svg>
+      </div>
+      <div className="mx-auto max-w-screen-2xl px-6 pb-10 pt-12 sm:px-12 lg:px-20">
         {/* TOP ROW: TRUST + NEWSLETTER */}
-        <div className="grid gap-12 border-b border-white/15 pb-14 lg:grid-cols-12">
+        {/* <div className="grid gap-12 border-b border-white/15 pb-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h3 className="text-xs font-bold uppercase tracking-wide text-white">
               BOOK WITH CONFIDENCE
@@ -67,21 +80,21 @@ export function Footer() {
                 name="name"
                 required
                 placeholder="Your name"
-                className="h-12 rounded-md bg-white px-4 text-sm text-brand-deep outline-none placeholder:text-brand-muted focus:ring-2 focus:ring-brand-orange"
+                className="h-12 rounded-md bg-white px-4 text-sm text-brand-deep outline-none placeholder:text-brand-muted focus:ring-2 focus:ring-brand-blue"
               />
               <input
                 type="tel"
                 name="phone"
                 required
                 placeholder="Phone number"
-                className="h-12 rounded-md bg-white px-4 text-sm text-brand-deep outline-none placeholder:text-brand-muted focus:ring-2 focus:ring-brand-orange"
+                className="h-12 rounded-md bg-white px-4 text-sm text-brand-deep outline-none placeholder:text-brand-muted focus:ring-2 focus:ring-brand-blue"
               />
               <div className="flex gap-3">
                 <input
                   type="text"
                   name="destination"
                   placeholder="Destination"
-                  className="h-12 min-w-0 flex-1 rounded-md bg-white px-4 text-sm text-brand-deep outline-none placeholder:text-brand-muted focus:ring-2 focus:ring-brand-orange"
+                  className="h-12 min-w-0 flex-1 rounded-md bg-white px-4 text-sm text-brand-deep outline-none placeholder:text-brand-muted focus:ring-2 focus:ring-brand-blue"
                 />
                 <Button
                   type="submit"
@@ -95,7 +108,7 @@ export function Footer() {
               </div>
             </form>
           </div>
-        </div>
+        </div> */}
 
         {/* MIDDLE ROW: BRAND INFO + 4 LINK COLUMNS */}
         <div className="grid gap-12 border-b border-white/15 py-14 lg:grid-cols-12">
@@ -107,32 +120,22 @@ export function Footer() {
                 width={260}
                 height={96}
                 unoptimized
-                className="mb-6 h-16 w-auto object-contain sm:h-20"
+                className="w-48 w-auto object-contain sm:w-82"
               />
-              <h3 className="text-xs font-bold uppercase tracking-wide text-white">
-                THOUGHTFUL TRAVEL EXPERIENCES
-              </h3>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85">
+              <p className="mt-1 max-w-md text-sm leading-relaxed text-white/85">
                 Travelling with World of Holidays means more than ticking
                 places off a list—it means meaningful journeys, local
                 connections, and memories that stay with you.
               </p>
-              <a
+              <Button
                 href="#about"
-                className="mt-3 inline-block text-xs font-bold underline underline-offset-4 hover:text-white/80"
+                variant="secondary"
+                surface="dark"
+                size="sm"
+                className="mt-4"
               >
                 Learn More
-              </a>
-            </div>
-
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wide text-white">
-                REGION &amp; CURRENCY
-              </h3>
-              <div className="mt-3 inline-flex items-center gap-2.5 rounded-md border border-white/25 px-4 py-2.5 text-sm text-white/90">
-                <Globe2 size={16} />
-                <span>India • INR (₹)</span>
-              </div>
+              </Button>
             </div>
           </div>
 
@@ -263,7 +266,7 @@ export function Footer() {
               href="https://www.techsoftweb.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-normal transition-colors hover:text-[#E46A2A] hover:underline underline-offset-4"
+              className="font-normal transition-colors hover:text-white hover:underline underline-offset-4"
             >
               Web Design Company Techsoft
             </a>
@@ -273,21 +276,21 @@ export function Footer() {
             <a
               href="#"
               aria-label="Facebook"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-brand-orange hover:bg-brand-orange"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-brand-blue hover:bg-brand-blue"
             >
               <FaFacebookF size={16} />
             </a>
             <a
               href="#"
               aria-label="Instagram"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-brand-orange hover:bg-brand-orange"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-brand-blue hover:bg-brand-blue"
             >
               <FaInstagram size={16} />
             </a>
             <a
               href="#"
               aria-label="YouTube"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-brand-orange hover:bg-brand-orange"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-brand-blue hover:bg-brand-blue"
             >
               <FaYoutube size={16} />
             </a>

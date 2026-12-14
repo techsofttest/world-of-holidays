@@ -91,7 +91,7 @@ export function WeeklyDealsSection() {
                   key={deal.title}
                   className="relative min-h-[380px] min-w-0 flex-[0_0_100%] bg-brand-deep sm:min-h-[420px] lg:h-full lg:min-h-[460px]"
                 >
-                  <div className="absolute left-6 top-6 z-10 flex h-24 w-24 rotate-[-12deg] flex-col items-center justify-center rounded-full bg-brand-yellow text-center text-brand-deep sm:left-8 sm:top-8 sm:h-28 sm:w-28">
+                  <div className="absolute left-6 top-6 z-10 flex h-24 w-24 rotate-[-12deg] flex-col items-center justify-center rounded-full bg-brand-blue text-center text-white sm:left-8 sm:top-8 sm:h-28 sm:w-28">
                     <span className="text-[10px] font-bold uppercase tracking-widest">
                       SAVE UP TO
                     </span>

@@ -2,14 +2,16 @@ export function SectionHeading({
   title,
   description,
   light = false,
+  centered = true,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   light?: boolean;
+  centered?: boolean;
 }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className={`max-w-2xl ${centered ? "mx-auto text-center" : "text-left"}`}>
       <h2
         className={`serif text-balance text-xl font-semibold leading-[1.08] tracking-tight sm:text-2xl lg:text-3xl ${
           light ? "text-white" : "text-brand-deep"
@@ -19,7 +21,9 @@ export function SectionHeading({
       </h2>
       {description && (
         <p
-          className={`mx-auto mt-4 max-w-xl text-base leading-7 sm:text-lg ${
+          className={`mt-4 max-w-xl text-base leading-7 sm:text-lg ${
+            centered ? "mx-auto" : ""
+          } ${
             light ? "text-white/90" : "text-[#4A5C6D]"
           }`}
         >

@@ -25,13 +25,13 @@ const features = [
 
 export function TrustSection() {
   return (
-    <section className="bg-brand-blue py-12 text-white sm:py-14">
+    <section className="bg-white pb-24 pt-12 text-brand-deep sm:pb-28 sm:pt-14">
       <div className="mx-auto max-w-screen-2xl px-6 sm:px-12 lg:px-20">
         <div className="mb-12 text-center">
-          <h2 className="serif text-xl font-semibold text-white sm:text-2xl lg:text-3xl">
+          <h2 className="serif text-xl font-semibold text-brand-deep sm:text-2xl lg:text-3xl">
             Good people. Great journeys.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg leading-7 text-white/90">
+          <p className="mx-auto mt-4 max-w-xl text-lg leading-7 text-[#4A5C6D]">
             Every journey deserves the right people behind it. Here&apos;s what
             makes planning with us different.
           </p>
@@ -42,13 +42,13 @@ export function TrustSection() {
             const Icon = feature.icon;
             return (
               <div key={feature.title} className="text-center">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-brand-blue">
-                  <Icon size={27} />
+                <div className="mx-auto flex justify-center text-brand-deep">
+                  <Icon size={44} strokeWidth={1.75} />
                 </div>
-                <h3 className="serif mt-5 text-2xl font-bold text-white">
+                <h3 className="serif mt-5 text-2xl font-bold text-brand-deep">
                   {feature.title}
                 </h3>
-                <p className="mx-auto mt-2 max-w-xs text-base leading-6 text-white/90">
+                <p className="mx-auto mt-2 max-w-xs text-base leading-6 text-[#4A5C6D]">
                   {feature.text}
                 </p>
               </div>

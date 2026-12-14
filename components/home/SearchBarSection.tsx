@@ -36,7 +36,7 @@ export function SearchBarSection() {
           <select
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
-            className="w-full border-b border-brand-blue/20 bg-transparent py-1.5 text-sm font-medium text-brand-ink outline-none focus:border-brand-orange"
+            className="w-full border-b border-brand-blue/20 bg-transparent py-1.5 text-sm font-medium text-brand-ink outline-none focus:border-brand-blue"
           >
             <option value="">Choose destination</option>
             <option>Dubai</option>
@@ -57,7 +57,7 @@ export function SearchBarSection() {
             type="date"
             value={travelDate}
             onChange={(e) => setTravelDate(e.target.value)}
-            className="w-full border-b border-brand-blue/20 bg-transparent py-1.5 text-sm font-medium text-brand-ink outline-none focus:border-brand-orange"
+            className="w-full border-b border-brand-blue/20 bg-transparent py-1.5 text-sm font-medium text-brand-ink outline-none focus:border-brand-blue"
           />
         </div>
 
@@ -69,7 +69,7 @@ export function SearchBarSection() {
           <select
             value={travellers}
             onChange={(e) => setTravellers(e.target.value)}
-            className="w-full border-b border-brand-blue/20 bg-transparent py-1.5 text-sm font-medium text-brand-ink outline-none focus:border-brand-orange"
+            className="w-full border-b border-brand-blue/20 bg-transparent py-1.5 text-sm font-medium text-brand-ink outline-none focus:border-brand-blue"
           >
             <option>1 Traveller</option>
             <option>2 Travellers</option>
@@ -89,7 +89,7 @@ export function SearchBarSection() {
           <select
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
-            className="w-full border-b border-brand-blue/20 bg-transparent py-1.5 text-sm font-medium text-brand-ink outline-none focus:border-brand-orange"
+            className="w-full border-b border-brand-blue/20 bg-transparent py-1.5 text-sm font-medium text-brand-ink outline-none focus:border-brand-blue"
           >
             <option value="">Any budget</option>
             <option>Under ₹30,000</option>

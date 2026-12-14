@@ -29,6 +29,7 @@ export function TestimonialsSection() {
           <SectionHeading
             title="The memories speak for themselves."
             description="The best part of what we do? Hearing about the moments that made someone's journey special."
+            centered={false}
           />
           <div className="mt-8 flex items-center gap-3">
             <Button
@@ -54,7 +55,7 @@ export function TestimonialsSection() {
 
         <div className="min-w-0 lg:col-span-8">
           <div ref={emblaRef} className="overflow-hidden">
-            <div className="-ml-4 flex">
+            <div className="-ml-4 flex pb-2 pr-2">
               {testimonials.map((item) => (
                 <div
                   key={item.name}
@@ -64,7 +65,7 @@ export function TestimonialsSection() {
                     <div>
                       <div className="mb-4 flex items-center justify-between">
                         <Quote size={28} className="text-brand-blue/25" />
-                        <div className="flex gap-1 text-brand-deep">
+                        <div className="flex gap-1 text-[#F59E0B]">
                           {Array.from({ length: 5 }).map((_, index) => (
                             <Star key={index} size={14} fill="currentColor" />
                           ))}
@@ -88,7 +89,7 @@ export function TestimonialsSection() {
                         <Star
                           size={13}
                           fill="currentColor"
-                          className="text-brand-deep"
+                          className="text-[#F59E0B]"
                         />
                         {item.rating}
                       </span>

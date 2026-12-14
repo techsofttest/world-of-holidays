@@ -8,7 +8,6 @@ import { WeeklyDealsSection } from "@/components/home/WeeklyDealsSection";
 import { PackagesSection } from "@/components/home/PackagesSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { TrustSection } from "@/components/home/TrustSection";
-import { MarqueeBanner } from "@/components/home/MarqueeBanner";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { GallerySection } from "@/components/home/GallerySection";
 import { ContactSection } from "@/components/home/ContactSection";
@@ -23,11 +22,10 @@ export default function Home() {
       <DestinationsSection />
       <PackagesSection />
       <AboutSection />
-      <TrustSection />
-      <MarqueeBanner />
       <TestimonialsSection />
       <GallerySection />
       <ContactSection />
+      <TrustSection />
       <Footer />
       <FloatingContact />
     </main>

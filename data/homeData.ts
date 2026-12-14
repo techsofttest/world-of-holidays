@@ -1,6 +1,6 @@
 export const images = {
   hero: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=2200&q=90",
-  dubai: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1000&q=85",
+  dubai: "/hero/dubai.jpg",
   kerala: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1200&q=85",
   international: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=85",
   pilgrim: "https://images.unsplash.com/photo-1548013146-72479768bada?w=1000&q=85",

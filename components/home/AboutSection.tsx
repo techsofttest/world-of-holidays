@@ -14,26 +14,19 @@ export function AboutSection() {
         <div className="relative lg:col-span-6 lg:h-full">
           <div className="relative h-[380px] overflow-hidden rounded-2xl sm:h-[440px] lg:h-full lg:min-h-[480px] lg:rounded-none">
             <ImageCard
-              src={images.about}
+              src="/about/b1.jpg"
               alt="Travellers exploring a beautiful mountain lake"
             />
           </div>
-          <div className="absolute bottom-6 right-4 max-w-[245px] rounded-2xl bg-brand-yellow p-6 text-brand-deep sm:bottom-8 sm:right-8 sm:max-w-[280px]">
-            <span className="serif text-3xl font-bold sm:text-4xl">More than</span>
-            <p className="mt-1 text-2xl font-bold">just a holiday.</p>
-            <p className="mt-3 text-sm leading-6">
-              It&apos;s the people you meet, the stories you collect and the
-              feeling you bring home.
-            </p>
-          </div>
         </div>
 
-        <div className="lg:col-span-6 lg:py-16">
+        <div className="lg:col-span-6 lg:py-24">
           <SectionHeading
             eyebrow="A LITTLE ABOUT US"
             title="We believe the best things happen out there."
             description="At World of Holidays, we believe travel is about more than ticking places off a list. It's about discovering new perspectives, connecting with cultures and creating stories that stay with you."
             light
+            centered={false}
           />
 
           <p className="mt-5 max-w-xl text-base leading-8 text-white/90">
@@ -41,23 +34,6 @@ export function AboutSection() {
             travel planning and a team that cares about making every journey
             meaningful.
           </p>
-
-          <div className="mt-9 grid grid-cols-2 gap-6 border-t border-white/20 pt-8">
-            <div>
-              <Globe2 size={26} className="mb-4 text-white" />
-              <h3 className="text-lg font-bold">Discover more</h3>
-              <p className="mt-2 text-sm leading-6 text-white/85">
-                Explore destinations across the globe.
-              </p>
-            </div>
-            <div>
-              <Heart size={26} className="mb-4 text-white" />
-              <h3 className="text-lg font-bold">Travel better</h3>
-              <p className="mt-2 text-sm leading-6 text-white/85">
-                Experiences planned around you.
-              </p>
-            </div>
-          </div>
 
           <Button
             href="#contact"
