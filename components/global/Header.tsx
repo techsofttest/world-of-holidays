@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight, Menu, Phone, Plus, X } from "lucide-react";
 import { categories } from "@/data/homeData";
 import { Button } from "@/components/ui/Button";
+import { PackagesDropdown } from "@/components/global/PackagesDropdown";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -17,7 +18,10 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 shadow-[0_4px_24px_rgba(9,43,75,0.06)] backdrop-blur-md">
+    <header
+      onMouseLeave={() => setPackagesOpen(false)}
+      className="sticky top-0 z-50 w-full bg-white/95 shadow-[0_4px_24px_rgba(9,43,75,0.06)] backdrop-blur-md"
+    >
       <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-6 py-2 sm:px-12 lg:px-20">
         <a href="#" className="relative z-50 flex shrink-0 items-center">
           <Image
@@ -30,24 +34,24 @@ export function Header() {
           />
         </a>
 
-        <nav className="hidden items-center gap-2 lg:flex">
+        <nav className="hidden items-center gap-0.5 lg:flex">
           <a
             href="#"
-            className="rounded-lg px-3.5 py-2 text-sm font-semibold tracking-wide text-brand-deep transition hover:bg-brand-paper hover:text-brand-blue"
+            className="whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold tracking-wide text-brand-deep transition hover:text-brand-blue xl:px-2.5"
           >
             Home
           </a>
           <a
             href="#about"
-            className="rounded-lg px-3.5 py-2 text-sm font-semibold tracking-wide text-brand-deep transition hover:bg-brand-paper hover:text-brand-blue"
+            className="whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold tracking-wide text-brand-deep transition hover:text-brand-blue xl:px-2.5"
           >
             About
           </a>
 
-          <div className="relative">
+          <div onMouseEnter={() => setPackagesOpen(true)}>
             <button
               onClick={() => setPackagesOpen(!packagesOpen)}
-              className="flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold tracking-wide text-brand-deep transition hover:bg-brand-paper hover:text-brand-blue"
+              className="flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold tracking-wide text-brand-deep transition hover:text-brand-blue xl:px-2.5"
               aria-expanded={packagesOpen}
             >
               Packages
@@ -56,47 +60,29 @@ export function Header() {
                 className={`transition ${packagesOpen ? "rotate-45" : ""}`}
               />
             </button>
-
-            {packagesOpen && (
-              <div className="absolute left-0 top-full mt-5 w-72 rounded-2xl bg-white p-3 text-brand-ink shadow-xl">
-                <p className="px-3 py-2 text-xs font-bold uppercase tracking-widest text-brand-muted">
-                  Explore our tours
-                </p>
-                {categories.map((category) => (
-                  <a
-                    key={category.title}
-                    href="#categories"
-                    onClick={() => setPackagesOpen(false)}
-                    className="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-semibold transition hover:bg-brand-paper"
-                  >
-                    {category.title}
-                    <ArrowUpRight size={16} />
-                  </a>
-                ))}
-              </div>
-            )}
           </div>
 
           <a
             href="#gallery"
-            className="rounded-lg px-3.5 py-2 text-sm font-semibold tracking-wide text-brand-deep transition hover:bg-brand-paper hover:text-brand-blue"
+            className="whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold tracking-wide text-brand-deep transition hover:text-brand-blue xl:px-2.5"
           >
             Photo Gallery
           </a>
           <a
             href="#contact"
-            className="rounded-lg px-3.5 py-2 text-sm font-semibold tracking-wide text-brand-deep transition hover:bg-brand-paper hover:text-brand-blue"
+            className="whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold tracking-wide text-brand-deep transition hover:text-brand-blue xl:px-2.5"
           >
             Contact Us
           </a>
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex xl:gap-3">
           <Button
-            href="tel:+910000000000"
+            href="tel:+918129122957"
             variant="secondary"
             surface="light"
             size="md"
+            className="whitespace-nowrap"
           >
             <Phone size={15} />
             Talk to an expert
@@ -106,24 +92,25 @@ export function Header() {
             variant="primary"
             surface="light"
             size="md"
-            className="group"
+            className="whitespace-nowrap"
           >
             Plan my trip
-            <ArrowUpRight
-              size={17}
-              className="transition group-hover:rotate-45"
-            />
           </Button>
         </div>
 
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="relative z-50 rounded-xl bg-brand-paper p-2.5 text-brand-deep lg:hidden"
+          className="relative z-50 rounded-md bg-brand-paper p-2.5 text-brand-deep lg:hidden"
           aria-label="Toggle menu"
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
+
+      {/* FULL-WIDTH PACKAGES DROPDOWN */}
+      {packagesOpen && (
+        <PackagesDropdown onClose={() => setPackagesOpen(false)} />
+      )}
 
       {/* MOBILE MENU */}
       {mobileOpen && (
@@ -191,7 +178,7 @@ export function Header() {
               size="lg"
               className="mt-5 w-fit"
             >
-              Plan my trip <ArrowUpRight size={18} />
+              Plan my trip
             </Button>
           </nav>
         </div>

@@ -2,11 +2,12 @@
 
 import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { destinations } from "@/data/homeData";
 import { ImageCard } from "@/components/ui/ImageCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const destinationColumns = Array.from(
   { length: Math.ceil(destinations.length / 2) },
@@ -29,9 +30,9 @@ export function DestinationsSection() {
   }, [emblaApi]);
 
   return (
-    <section className="bg-brand-paper py-14 lg:py-20">
+    <section className="bg-neutral-100 py-14 lg:py-20">
       <div className="mx-auto max-w-screen-2xl px-6 sm:px-12 lg:px-20">
-        <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <ScrollReveal className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             title="Places that stay with you."
             description="Not just places on a map. Experiences you'll remember long after you've returned."
@@ -44,11 +45,12 @@ export function DestinationsSection() {
             size="md"
             className="shrink-0"
           >
-            Discover more destinations <ArrowRight size={18} />
+            Discover more destinations
           </Button>
-        </div>
+        </ScrollReveal>
 
-        <div ref={emblaRef} className="overflow-hidden">
+        <ScrollReveal delayMs={100}>
+          <div ref={emblaRef} className="overflow-hidden">
           <div className="-ml-5 flex pb-2 pr-2">
             {destinationColumns.map((column, colIndex) => (
               <div
@@ -60,7 +62,7 @@ export function DestinationsSection() {
                     <a
                       href="#packages"
                       key={item.name}
-                      className="image-zoom group relative min-h-[165px] overflow-hidden rounded-2xl"
+                      className="image-zoom group relative min-h-[165px] overflow-hidden rounded-lg"
                     >
                       <ImageCard src={item.image} alt={item.name} />
                       <div className="destination-overlay absolute inset-0" />
@@ -76,6 +78,7 @@ export function DestinationsSection() {
             ))}
           </div>
         </div>
+        </ScrollReveal>
 
         <div className="mt-8 flex justify-center gap-3">
           <Button

@@ -1,7 +1,7 @@
 export const images = {
-  hero: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=2200&q=90",
-  dubai: "/hero/dubai.jpg",
-  kerala: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1200&q=85",
+  hero: "/hero-sec/dubai.jpg",
+  dubai: "/hero-sec/dubai.jpg",
+  kerala: "/hero-sec/south-india1.jpg",
   international: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=85",
   pilgrim: "https://images.unsplash.com/photo-1548013146-72479768bada?w=1000&q=85",
   bali: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=85",
@@ -9,7 +9,7 @@ export const images = {
   thailand: "https://images.unsplash.com/photo-1528181304800-259b08848526?w=1200&q=85",
   maldives: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=85",
   mountain: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&q=85",
-  about: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1400&q=85",
+  about: "/hero-sec/south-india2.jpg",
   gallery1: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800&q=85",
   gallery2: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=85",
   gallery3: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800&q=85",
@@ -20,30 +20,22 @@ export const images = {
 export const categories = [
   {
     title: "Dubai Packages",
-    subtitle: "Where the extraordinary begins",
-    image: images.dubai,
-    color: "bg-brand-yellow",
+    image: "/hero-sec/dubai2.jpg",
     number: "01",
   },
   {
     title: "South India Packages",
-    subtitle: "Closer to nature, closer to you",
-    image: images.kerala,
-    color: "bg-brand-rose",
+    image: "/hero-sec/south-india1.jpg",
     number: "02",
   },
   {
     title: "International Packages",
-    subtitle: "Go beyond the familiar",
     image: images.international,
-    color: "bg-brand-orange",
     number: "03",
   },
   {
     title: "Pilgrim Tours",
-    subtitle: "Journeys that touch the soul",
     image: images.pilgrim,
-    color: "bg-brand-blue",
     number: "04",
   },
 ];
@@ -52,42 +44,54 @@ export const destinations = [
   {
     name: "Bali, Indonesia",
     country: "INDONESIA",
-    description: "Find your own island rhythm.",
+    description: "Temples, rice terraces and quiet coastlines.",
     image: images.bali,
   },
   {
     name: "Swiss Alps",
     country: "SWITZERLAND",
-    description: "A little closer to heaven.",
+    description: "Scenic rail journeys and alpine lakes.",
     image: images.switzerland,
   },
   {
     name: "Thailand",
     country: "THAILAND",
-    description: "Colour, culture and coastlines.",
+    description: "Vibrant streets, islands and heritage.",
     image: images.thailand,
   },
   {
     name: "Dubai, UAE",
     country: "UAE",
-    description: "Where the extraordinary begins.",
-    image: images.dubai,
+    description: "Modern skylines and desert evenings.",
+    image: "/hero-sec/dubai3.png",
   },
   {
     name: "Kerala, India",
     country: "INDIA",
-    description: "Closer to nature, closer to you.",
-    image: images.kerala,
+    description: "Backwaters, tea hills and coastal calm.",
+    image: "/hero-sec/south-india1.jpg",
   },
   {
     name: "Maldives",
     country: "MALDIVES",
-    description: "Turquoise waters and slow mornings.",
+    description: "Overwater villas and crystal lagoons.",
     image: images.maldives,
   },
 ];
 
-export const packages = [
+export interface TravelPackage {
+  name: string;
+  location: string;
+  duration: string;
+  price: string;
+  oldPrice: string;
+  discount: string;
+  departureDate: string;
+  image: string;
+  type: string;
+}
+
+export const internationalPackages: TravelPackage[] = [
   {
     name: "The Bali Escape: Temples & Coastlines",
     location: "Bali, Indonesia",
@@ -129,19 +133,8 @@ export const packages = [
     oldPrice: "₹54,900",
     discount: "-18%",
     departureDate: "on Feb 19, 2027",
-    image: images.dubai,
+    image: "/hero-sec/dubai.jpg",
     type: "Dubai",
-  },
-  {
-    name: "Kerala Backwaters & Munnar Hills",
-    location: "Kerala, India",
-    duration: "6 days",
-    price: "₹24,900",
-    oldPrice: "₹29,900",
-    discount: "-17%",
-    departureDate: "on Jan 15, 2027",
-    image: images.kerala,
-    type: "South India",
   },
   {
     name: "Maldives Island Retreat",
@@ -154,7 +147,133 @@ export const packages = [
     image: images.maldives,
     type: "International",
   },
+  {
+    name: "Paris & Eiffel Romantic Getaway",
+    location: "Paris, France",
+    duration: "5 days",
+    price: "₹1,14,900",
+    oldPrice: "₹1,32,900",
+    discount: "-14%",
+    departureDate: "on May 10, 2027",
+    image: images.international,
+    type: "Europe",
+  },
+  {
+    name: "Singapore & Sentosa Family Fun",
+    location: "Singapore",
+    duration: "5 days",
+    price: "₹54,900",
+    oldPrice: "₹64,900",
+    discount: "-15%",
+    departureDate: "on Mar 22, 2027",
+    image: images.gallery3,
+    type: "International",
+  },
+  {
+    name: "Vietnam & Ha Long Bay Cruise",
+    location: "Hanoi & Da Nang",
+    duration: "6 days",
+    price: "₹46,900",
+    oldPrice: "₹55,900",
+    discount: "-16%",
+    departureDate: "on Apr 18, 2027",
+    image: images.gallery4,
+    type: "International",
+  },
 ];
+
+export const domesticPackages: TravelPackage[] = [
+  {
+    name: "Kerala Backwaters & Munnar Hills",
+    location: "Kerala, India",
+    duration: "6 days",
+    price: "₹24,900",
+    oldPrice: "₹29,900",
+    discount: "-17%",
+    departureDate: "on Jan 15, 2027",
+    image: "/hero-sec/south-india1.jpg",
+    type: "South India",
+  },
+  {
+    name: "Kashmir Valley & Dal Lake",
+    location: "Srinagar & Gulmarg",
+    duration: "6 days",
+    price: "₹32,900",
+    oldPrice: "₹38,900",
+    discount: "-15%",
+    departureDate: "on Feb 12, 2027",
+    image: images.mountain,
+    type: "North India",
+  },
+  {
+    name: "Royal Rajasthan Heritage Trail",
+    location: "Jaipur & Udaipur",
+    duration: "7 days",
+    price: "₹28,900",
+    oldPrice: "₹34,900",
+    discount: "-17%",
+    departureDate: "on Mar 05, 2027",
+    image: images.pilgrim,
+    type: "Heritage",
+  },
+  {
+    name: "Coorg, Wayanad & Ooty Escape",
+    location: "South India",
+    duration: "5 days",
+    price: "₹19,900",
+    oldPrice: "₹24,500",
+    discount: "-19%",
+    departureDate: "on Jan 28, 2027",
+    image: "/hero-sec/south-india2.jpg",
+    type: "South India",
+  },
+  {
+    name: "Andaman Islands & Havelock",
+    location: "Port Blair & Havelock",
+    duration: "5 days",
+    price: "₹34,900",
+    oldPrice: "₹41,900",
+    discount: "-17%",
+    departureDate: "on Feb 24, 2027",
+    image: "/hero-sec/south-india4.png",
+    type: "Islands",
+  },
+  {
+    name: "Goa Beaches & Old Goa Heritage",
+    location: "North & South Goa",
+    duration: "4 days",
+    price: "₹16,900",
+    oldPrice: "₹20,500",
+    discount: "-18%",
+    departureDate: "on Jan 20, 2027",
+    image: images.gallery5,
+    type: "Beach",
+  },
+  {
+    name: "Himachal: Shimla & Manali",
+    location: "Himachal Pradesh",
+    duration: "6 days",
+    price: "₹22,900",
+    oldPrice: "₹27,900",
+    discount: "-18%",
+    departureDate: "on Feb 08, 2027",
+    image: images.gallery2,
+    type: "North India",
+  },
+  {
+    name: "Varanasi & Ayodhya Pilgrim Tour",
+    location: "Uttar Pradesh",
+    duration: "5 days",
+    price: "₹21,900",
+    oldPrice: "₹25,900",
+    discount: "-15%",
+    departureDate: "on Mar 12, 2027",
+    image: images.gallery1,
+    type: "Pilgrim",
+  },
+];
+
+export const packages = [...internationalPackages, ...domesticPackages];
 
 export const testimonials = [
   {

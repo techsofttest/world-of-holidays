@@ -31,10 +31,6 @@ export function TrustSection() {
           <h2 className="serif text-xl font-semibold text-brand-deep sm:text-2xl lg:text-3xl">
             Good people. Great journeys.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg leading-7 text-[#4A5C6D]">
-            Every journey deserves the right people behind it. Here&apos;s what
-            makes planning with us different.
-          </p>
         </div>
 
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">

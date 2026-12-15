@@ -1,40 +1,32 @@
-import { ArrowUpRight } from "lucide-react";
 import { images } from "@/data/homeData";
-import { ImageCard } from "@/components/ui/ImageCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
-const galleryColumns = [
-  [
-    { src: images.gallery1, alt: "Beautiful mountain landscape" },
-    { src: images.bali, alt: "Bali coastline" },
-  ],
-  [
-    { src: images.gallery2, alt: "Snowy mountain scenery" },
-    { src: images.switzerland, alt: "Swiss Alps" },
-  ],
-  [
-    { src: images.gallery3, alt: "Beautiful ocean coast" },
-    { src: images.maldives, alt: "Maldives island" },
-  ],
-  [
-    { src: images.gallery4, alt: "Beautiful nature destination" },
-    { src: images.thailand, alt: "Thailand temple" },
-  ],
-  [
-    { src: images.gallery5, alt: "Tropical beach destination" },
-    { src: images.dubai, alt: "Dubai skyline" },
-  ],
+const row1 = [
+  { src: "/gallery/g1.jpg", alt: "Couple walking on a wooden pier in the Maldives" },
+  { src: "/gallery/g2.jpg", alt: "Traveller overlooking Bali rice terraces" },
+  { src: "/gallery/g3.jpg", alt: "Family on a Kerala backwaters houseboat" },
+  { src: "/gallery/g4.jpg", alt: "Friends on a scenic Swiss Alps train" },
+  { src: "/gallery/g5.jpg", alt: "Travellers watching sunset in Dubai desert" },
+];
+
+const row2 = [
+  { src: "/gallery/g6.jpg", alt: "Traveller exploring a Thai lantern market" },
+  { src: "/gallery/g4.jpg", alt: "Friends on a scenic Swiss Alps train" },
+  { src: "/gallery/g1.jpg", alt: "Couple walking on a wooden pier in the Maldives" },
+  { src: "/gallery/g5.jpg", alt: "Travellers watching sunset in Dubai desert" },
+  { src: "/gallery/g2.jpg", alt: "Traveller overlooking Bali rice terraces" },
 ];
 
 export function GallerySection() {
   return (
     <section
       id="gallery"
-      className="bg-brand-paper py-14 text-brand-deep lg:py-20"
+      className="bg-neutral-100 py-14 text-brand-deep lg:py-20"
     >
       <div className="mx-auto max-w-screen-2xl px-6 sm:px-12 lg:px-20">
-        <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <ScrollReveal className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="POSTCARDS FROM THE WORLD"
             title="A glimpse of what's waiting."
@@ -48,29 +40,39 @@ export function GallerySection() {
             size="md"
             className="shrink-0"
           >
-            Start your own story <ArrowUpRight size={18} />
+            Start your own story
           </Button>
-        </div>
+        </ScrollReveal>
 
-        <div className="overflow-hidden rounded-2xl">
-          <div className="animate-marquee-ltr flex w-max gap-4">
-            {[...galleryColumns, ...galleryColumns].map((column, colIdx) => (
-              <div
-                key={colIdx}
-                className="flex w-64 shrink-0 flex-col gap-4 sm:w-72"
-              >
-                {column.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="image-zoom relative h-44 w-full overflow-hidden rounded-2xl"
-                  >
-                    <ImageCard src={item.src} alt={item.alt} />
-                  </div>
-                ))}
-              </div>
-            ))}
+        <ScrollReveal delayMs={100}>
+          <div className="space-y-6 overflow-hidden rounded-lg">
+            {/* Row 1 - Left to Right */}
+            <div className="animate-marquee-ltr flex w-max gap-4">
+              {[...row1, ...row1].map((item, idx) => (
+                <div key={idx} className="shrink-0 overflow-hidden rounded-lg">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="h-44 w-auto min-w-[160px] max-w-[340px] object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Row 2 - Left to Right */}
+            <div className="animate-marquee-ltr flex w-max gap-4">
+              {[...row2, ...row2].map((item, idx) => (
+                <div key={idx} className="shrink-0 overflow-hidden rounded-lg">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="h-44 w-auto min-w-[160px] max-w-[340px] object-cover"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

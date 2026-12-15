@@ -4,24 +4,12 @@ import Image from "next/image";
 import { Globe2, Heart, ShieldCheck } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function Footer() {
   return (
-    <footer className="relative z-10 bg-[#061F37] text-white">
-      <div className="pointer-events-none absolute bottom-full left-0 w-full overflow-hidden leading-none">
-        <svg
-          viewBox="0 0 1440 120"
-          preserveAspectRatio="none"
-          className="block h-14 w-full sm:h-20"
-          aria-hidden="true"
-        >
-          <path
-            d="M0,72 C55,22 95,95 160,55 C235,10 290,98 375,48 C450,4 520,88 610,62 C685,40 730,5 815,52 C895,96 965,18 1055,44 C1130,66 1185,105 1265,50 C1330,6 1390,78 1440,38 L1440,120 L0,120 Z"
-            fill="#061F37"
-          />
-        </svg>
-      </div>
-      <div className="mx-auto max-w-screen-2xl px-6 pb-10 pt-12 sm:px-12 lg:px-20">
+    <footer className="border-t border-slate-200 bg-neutral-900 text-white">
+      <ScrollReveal className="mx-auto max-w-screen-2xl px-6 pb-10 pt-14 sm:px-12 lg:px-20">
         {/* TOP ROW: TRUST + NEWSLETTER */}
         {/* <div className="grid gap-12 border-b border-white/15 pb-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -112,7 +100,7 @@ export function Footer() {
 
         {/* MIDDLE ROW: BRAND INFO + 4 LINK COLUMNS */}
         <div className="grid gap-12 border-b border-white/15 py-14 lg:grid-cols-12">
-          <div className="space-y-8 lg:col-span-5">
+          <div className="space-y-8 lg:col-span-4">
             <div>
               <Image
                 src="/logo/logo.png"
@@ -139,7 +127,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8 lg:grid-cols-[1fr_1fr_1fr_1.6fr]">
             <div>
               <h4 className="mb-4 text-xs font-bold uppercase tracking-wide text-white">
                 ABOUT
@@ -239,18 +227,36 @@ export function Footer() {
                 CONTACT
               </h4>
               <ul className="space-y-3 text-sm text-white/85">
-                <li>Kerala, India</li>
                 <li>
-                  <a href="tel:+910000000000" className="hover:text-white">
-                    +91 00000 00000
+                  World of Holidays, Athanattu, 01st Floor, 207/A, Elookkara,
+                  Aluva, Nr.Cochin Airport, Kochi Kerala, 683110
+                </li>
+                <li className="text-xs text-white/75">
+                  Working hours: 8 am – 6 pm
+                </li>
+                <li>
+                  <a href="tel:00914844015893" className="block hover:text-white">
+                    00914844015893
+                  </a>
+                  <a href="tel:+918129122957" className="block hover:text-white">
+                    +91 8129122957
+                  </a>
+                  <a href="tel:00918454967235" className="block hover:text-white">
+                    00918454967235
                   </a>
                 </li>
                 <li>
                   <a
-                    href="mailto:hello@worldofholidays.co.in"
-                    className="break-all hover:text-white"
+                    href="mailto:kinjal@worldofholidays.co.in"
+                    className="block whitespace-nowrap hover:text-white"
                   >
-                    hello@worldofholidays.co.in
+                    kinjal@worldofholidays.co.in
+                  </a>
+                  <a
+                    href="mailto:shanavas@worldofholidays.co.in"
+                    className="block whitespace-nowrap hover:text-white"
+                  >
+                    shanavas@worldofholidays.co.in
                   </a>
                 </li>
               </ul>
@@ -296,7 +302,7 @@ export function Footer() {
             </a>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </footer>
   );
 }

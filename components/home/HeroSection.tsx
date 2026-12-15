@@ -5,12 +5,12 @@ import Image from "next/image";
 import { SearchBarSection } from "@/components/home/SearchBarSection";
 
 const heroImages = [
-  { src: "/hero/dubai.jpg", alt: "Dubai skyline" },
-  { src: "/hero/south-india1.jpg", alt: "South India backwaters" },
-  { src: "/hero/dubai2.jpg", alt: "Dubai desert and city" },
-  { src: "/hero/south-india2.jpg", alt: "South India hills" },
-  { src: "/hero/dubai3.jpg", alt: "Dubai architecture" },
-  { src: "/hero/south-india4.jpg", alt: "South India heritage" },
+  { src: "/hero-sec/dubai.jpg", alt: "Dubai skyline" },
+  { src: "/hero-sec/south-india1.jpg", alt: "South India backwaters" },
+  { src: "/hero-sec/dubai2.png", alt: "Dubai desert and city" },
+  { src: "/hero-sec/south-india2.jpg", alt: "South India hills" },
+  { src: "/hero-sec/dubai3.png", alt: "Dubai architecture" },
+  { src: "/hero-sec/south-india4.png", alt: "South India heritage" },
 ];
 
 export function HeroSection() {
@@ -24,8 +24,10 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[640px] items-start bg-brand-deep sm:min-h-[700px] lg:min-h-[760px]">
-      <div className="absolute inset-0 overflow-hidden">
+    <section className="bg-white py-4">
+      <div className="mx-auto max-w-screen-2xl px-3 sm:px-5 lg:px-6">
+        <div className="relative flex min-h-[440px] items-center rounded-xl bg-[#0F172A] sm:min-h-[480px] lg:min-h-[520px]">
+          <div className="absolute inset-0 overflow-hidden rounded-xl">
         {heroImages.map((img, index) => (
           <div
             key={img.src}
@@ -43,23 +45,31 @@ export function HeroSection() {
             />
           </div>
         ))}
-        <div className="hero-gradient pointer-events-none absolute inset-0" />
-        <div className="hero-bottom-gradient pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#051422_0%,rgba(5,20,34,0.75)_20%,transparent_50%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0284C7]/85 via-[#0369A1]/45 to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-screen-2xl px-6 pb-24 pt-24 text-center sm:px-12 sm:pt-28 lg:px-20 lg:pb-28 lg:pt-32">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="serif text-balance text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            The world is <span className="italic">waiting</span> for you.
+      <div className="relative z-10 mx-auto w-full max-w-screen-2xl px-6 py-10 text-left sm:px-12 sm:py-12 lg:px-20">
+        <div className="max-w-3xl">
+          <h1 className="serif text-balance text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-3xl lg:text-4xl">
+            Cherish your{" "}
+            <span
+              className="italic font-semibold"
+              style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+            >
+              unforgettable
+            </span>
+            <br /> moments with us.
           </h1>
 
-          <p className="mx-auto mt-4 max-w-lg text-base leading-7 text-white/90">
-            Thoughtfully curated holidays and journeys worth remembering.
+          <p className="mt-4 max-w-xl text-base leading-6 text-white/90 sm:text-base">
+            Explore handpicked domestic escapes and international <br />holidays with
+            transparent pricing and dedicated support.
           </p>
         </div>
 
         <SearchBarSection />
+      </div>
+        </div>
       </div>
     </section>
   );
